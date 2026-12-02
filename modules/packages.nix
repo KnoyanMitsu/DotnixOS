@@ -26,7 +26,10 @@
     wget
     aria2
     fuzzel
-
+    wl-clipboard
+    cliphist
+    gnome-keyring
+    efibootmgr
     # --- Aplikasi ---
     telegram-desktop
     discord
