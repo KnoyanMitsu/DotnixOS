@@ -1,5 +1,5 @@
 {
-  description = "Konfigurasi NixOS dengan Umbriel dan Noctalia";
+  description = "Konfigurasi NixOS: Mac (MacBookPro12,1) dan MSI";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -21,23 +21,41 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./configuration.nix
+  outputs = { self, nixpkgs, home-manager, ... }@inputs:
+    let
+      # Semua host memakai konfigurasi bersama (modules/), lalu menambahkan
+      # folder ./hosts/<nama> yang berisi hardware-configuration.nix + setting
+      # khusus mesin tersebut.
+      mkHost = host: nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./configuration.nix
+          ./hosts/${host}
 
-        # Home Manager untuk user kupyadoel
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.backupFileExtension = "hm-backup";
-          home-manager.extraSpecialArgs = { inherit inputs; };
-          home-manager.users.kupyadoel = import ./home;
-        }
-      ];
+          # Home Manager untuk user kupyadoel
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "hm-backup";
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.users.kupyadoel = import ./home;
+          }
+        ];
+      };
+    in
+    {
+      nixosConfigurations = {
+        # hardware-configuration.nix sengaja TIDAK di-commit (lihat .gitignore),
+        # jadi pakai "path:" supaya flake membaca file yang tidak di-track Git.
+        #
+        # Di Mac: nixos-rebuild switch --flake path:/etc/nixos#mac
+        mac = mkHost "mac";
+
+        # Di MSI: nixos-rebuild switch --flake path:/etc/nixos#msi
+        # (jalankan DI mesin MSI, karena hardware-configuration.nix-nya khusus)
+        msi = mkHost "msi";
+      };
     };
-  };
 }

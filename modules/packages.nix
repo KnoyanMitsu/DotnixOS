@@ -2,7 +2,8 @@
 # DAFTAR APLIKASI
 #
 # Mau nambah aplikasi? Tinggal tambahkan namanya di dalam list di bawah,
-# lalu jalankan: sudo nixos-rebuild switch --flake /etc/nixos#nixos
+# lalu jalankan: sudo nixos-rebuild switch --flake path:/etc/nixos#mac   (di Mac)
+#                sudo nixos-rebuild switch --flake path:/etc/nixos#msi   (di MSI)
 #
 # Cari nama paket di: https://search.nixos.org/packages
 # ==============================================================================

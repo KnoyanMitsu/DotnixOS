@@ -5,12 +5,13 @@
 
 {
   # --- Boot ---
+  # Setting khas mesin (hostName, applesmc, apfs, mbpfan, dll.) ada di
+  # hosts/<nama>/default.nix, bukan di sini.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # --- Jaringan ---
-  networking.hostName = "nixos";
   networking.networkmanager.enable = true;
   services.openssh.enable = true;
 

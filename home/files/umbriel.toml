@@ -19,7 +19,7 @@ files = []
 files = ["noctalia.toml"]
 [output.eDP-1]
 # Set your desired resolution and refresh rate (e.g., 144Hz)
-mode = "1920x1080@30"
+mode = "1920x1200@60"
 
 # ==============================================================================
 # General

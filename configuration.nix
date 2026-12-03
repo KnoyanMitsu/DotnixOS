@@ -9,14 +9,17 @@
 #   modules/packages.nix  -> DAFTAR APLIKASI (tambah app di sini)
 #   modules/desktop.nix   -> umbriel, noctalia, luciole, uwsm, greeter
 #
+# Yang berbeda antar mesin TIDAK ditulis di sini, tapi di:
+#
+#   hosts/mac/            -> hardware MacBook + applesmc/mbpfan/apfs
+#   hosts/msi/            -> hardware MSI
+#
 # Konfigurasi user (dotfiles) ada di ./home.
 # ==============================================================================
 { inputs, ... }:
 
 {
   imports = [
-    ./hardware-configuration.nix
-
     ./modules/core.nix
     ./modules/users.nix
     ./modules/packages.nix

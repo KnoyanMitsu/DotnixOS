@@ -1,0 +1,2 @@
+# File hardware per-mesin: jangan di-commit (UUID disk, partisi, dll.)
+hardware-configuration.nix
