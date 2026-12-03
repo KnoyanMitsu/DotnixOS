@@ -16,6 +16,9 @@
   # --- Keyring ---
 
   services.gnome.gnome-keyring.enable = true;
+  services.dbus.packages = [ pkgs.gnome-keyring pkgs.gcr_4 ];
+  security.pam.services.login.enableGnomeKeyring = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
  
   systemd.user.services.polkit-gnome-authentication-agent-1 = {
     description = "polkit-gnome-authentication-agent-1";
