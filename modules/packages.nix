@@ -36,7 +36,9 @@
     discord
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     # inputs.zapfast.packages.${pkgs.system}.default
-
+    (olympus.override {
+    	celesteWrapper = "steam-run";
+    })
     # --- Gaming ---
     vulkan-tools
   ];
