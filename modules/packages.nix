@@ -14,7 +14,16 @@
     # --- Editor & terminal ---
     vim
     kitty
-
+    
+    # --- Music ---
+    clementine   
+    
+    # --- Production ---
+    photocraft
+    #figcraft
+    wordcraft
+    gridcraft
+    
     # --- CLI & utilitas ---
     bat
     eza
@@ -35,13 +44,13 @@
     telegram-desktop
     discord
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-    # inputs.zapfast.packages.${pkgs.system}.default
+    zapfast
     (olympus.override {
     	celesteWrapper = "steam-run";
     })
     # --- Gaming ---
     vulkan-tools
   ];
-
+  programs.kdeconnect.enable = true;
   programs.steam.enable = true;
 }
