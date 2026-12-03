@@ -21,9 +21,9 @@
   #   hardware.cpu.amd.updateMicrocode = true;
 
   # --- Opsional: manajemen daya/thermal khas laptop Intel ---
-  # services.thermald.enable = true;
-  # services.power-profiles-daemon.enable = true;
-  # powerManagement.enable = true;
+  services.thermald.enable = true;
+  services.power-profiles-daemon.enable = true;
+  powerManagement.enable = true;
 
   # --- Opsional: kalau MSI punya GPU NVIDIA ---
   # hardware.graphics.enable = true;
