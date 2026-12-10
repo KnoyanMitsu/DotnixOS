@@ -17,22 +17,27 @@
     # --- Editor & terminal ---
     vim
     kitty
-    
+    nautilus
+        
     # --- Mediaplayer ---
     clementine   
     mpv
-    
+
     # --- Production ---
     photocraft
     #figcraft
     wordcraft
     gridcraft
-    
+    blender
+ 
     # --- CLI & utilitas ---
     brightnessctl
     python3
     openssl
     pciutils
+    ffmpegthumbnailer
+    ntfs3g
+    sbctl
     bat
     eza
     fastfetch
@@ -50,7 +55,18 @@
     efibootmgr
     # --- Aplikasi ---
     telegram-desktop
-    discord
+(discord.override {
+  unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
+    nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.jq ];
+    postInstall = (old.postInstall or "") + ''
+      for app in $out/opt/*/; do
+        jq --arg root "''${app}modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
+          "$app/resources/build_info.json" > build_info.json
+        install -m444 build_info.json "$app/resources/build_info.json"
+      done
+    '';
+  });
+})
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     zapfast
     (olympus.override {
@@ -76,7 +92,9 @@
     ];
   })
 
+    mangohud
   ];
   programs.kdeconnect.enable = true;
   programs.steam.enable = true;
+  
 }

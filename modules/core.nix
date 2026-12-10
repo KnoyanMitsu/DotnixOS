@@ -1,15 +1,26 @@
 # ==============================================================================
 # Pengaturan dasar sistem: boot, jaringan, waktu, locale, Nix
 # ==============================================================================
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   # --- Boot ---
   # Setting khas mesin (hostName, applesmc, apfs, mbpfan, dll.) ada di
   # hosts/<nama>/default.nix, bukan di sini.
-  boot.loader.systemd-boot.enable = true;
+  #
+  # Lanzaboote (v1.2.0+) menggantikan modul systemd-boot: dia memakai
+  # boot.loader.external dan memasang system.build.installBootLoader sendiri.
+  # Jadi systemd-boot HARUS dimatikan, kalau tidak dua-duanya mendefinisikan
+  # installBootLoader dan muncul error "defined multiple times".
+  boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  boot.lanzaboote = {
+       enable = true;
+       pkiBundle = "/var/lib/sbctl";
+  };
+
   # --- Polkit ---
   security.polkit.enable = true;
   

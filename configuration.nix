@@ -41,6 +41,7 @@
     ./modules/desktop.nix
 
     # Module dari flake input
+    inputs.lanzaboote.nixosModules.lanzaboote
     inputs.umbriel.nixosModules.default
     inputs.noctalia.nixosModules.default
     inputs.noctalia-greeter.nixosModules.default

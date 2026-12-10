@@ -31,7 +31,6 @@ autostart = [
 	"gnome-keyring-daemon --start --components=secrets",
 	"uwsm finalize WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
 	"uwsm app -- noctalia",
-	"dex -a -s ~/.config/autostart"
 ]
 
 xwayland = true
