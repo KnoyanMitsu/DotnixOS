@@ -18,10 +18,19 @@
   # Partisi macOS memakai APFS (mount manual di /home/kupyadoel/a).
   boot.supportedFilesystems.apfs = true;
 
-  # Kontrol kipas MacBook lewat mbpfan.
-  services.mbpfan.enable = true;
 
   # --- Opsional, biasanya aman untuk MacBook ---
-  # powerManagement.enable = true;
-  # services.upower.enable = true;
+  powerManagement.enable = true;
+  services.upower.enable = true;
+
+  services.mbpfan = {
+    enable = true;
+    settings.general = {
+      low_temp = 56;
+      high_temp = 60;
+      max_temp = 86;
+      polling_interval = 1;
+    };
+  };
+
 }

@@ -67,4 +67,16 @@
 
   # Jangan diubah setelah instalasi awal.
   system.stateVersion = "26.05";
+
+  # --- Printer ---
+
+  services.printing = {
+    enable = true;
+    drivers = with pkgs; [
+      gutenprint
+      cups-brother-dcpt310
+      # Add vendor packages like brlaser or hplip if needed
+    ];
+  };
+
 }
