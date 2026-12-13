@@ -11,8 +11,8 @@
 
 {
   imports = [ ./hardware-configuration.nix ];
-
-  networking.hostName = "msi";
+  #Devilun. "N" for MSI UwU
+  networking.hostName = "devilun";
 
   # --- CPU ---
   # Hardware config sudah memasang kvm-intel + microcode Intel.
@@ -20,17 +20,17 @@
   #   boot.kernelModules = [ "kvm-amd" ];
   #   hardware.cpu.amd.updateMicrocode = true;
 
-  # --- Opsional: manajemen daya/thermal khas laptop Intel ---
+  # --- Optional: if intel uncomment this ---
   services.thermald.enable = true;
   services.power-profiles-daemon.enable = true;
   powerManagement.enable = true;
 
-  # --- Opsional: kalau MSI punya GPU NVIDIA ---
+  # --- Optional: if you want use nouveau+nvk command this (default is comment i like nouveau) ---
   # hardware.graphics.enable = true;
   # services.xserver.videoDrivers = [ "nvidia" ];
   # hardware.nvidia = {
   #   modesetting.enable = true;
-  #   open = false;          # true untuk GPU Turing ke atas
+  #   open = false;          # true for up to Turing (check your codename nvidia)
   #   package = config.boot.kernelPackages.nvidiaPackages.stable;
   # };
 }
