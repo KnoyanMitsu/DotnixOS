@@ -1,21 +1,14 @@
 # ==============================================================================
-# Pengaturan dasar sistem: boot, jaringan, waktu, locale, Nix
+# Pengaturan dasar sistem: jaringan, waktu, locale, Nix, keyring, polkit
+#
+# Konfigurasi boot ada di hosts/<nama>/boot.nix.
 # ==============================================================================
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 
 {
-  # --- Boot ---
-  # Setting khas mesin (hostName, applesmc, apfs, mbpfan, dll.) ada di
-  # hosts/<nama>/default.nix, bukan di sini.
-  #
-  # Lanzaboote (v1.2.0+) menggantikan modul systemd-boot: dia memakai
-  # boot.loader.external dan memasang system.build.installBootLoader sendiri.
-  # Jadi systemd-boot HARUS dimatikan, kalau tidak dua-duanya mendefinisikan
-  # installBootLoader dan muncul error "defined multiple times".
-  boot.loader.systemd-boot.enable = lib.mkForce false;
-  boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+<<<<<<< HEAD
   boot.lanzaboote = {
        enable = true;
        pkiBundle = "/var/lib/sbctl";
@@ -35,16 +28,25 @@
   };
  
 
+=======
+>>>>>>> 92e02fc (UPdate lupa password dan ganti url)
   # --- Polkit ---
   security.polkit.enable = true;
-  
-  # --- Keyring ---
 
+  # --- GTK ---
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.common.default = "*";
+  };
+  programs.dconf.enable = true;
+
+  # --- Keyring ---
   services.gnome.gnome-keyring.enable = true;
   services.dbus.packages = [ pkgs.gnome-keyring pkgs.gcr_4 ];
   security.pam.services.login.enableGnomeKeyring = true;
   security.pam.services.greetd.enableGnomeKeyring = true;
- 
+
   systemd.user.services.polkit-gnome-authentication-agent-1 = {
     description = "polkit-gnome-authentication-agent-1";
     wantedBy = [ "graphical-session.target" ];
@@ -58,6 +60,7 @@
       TimeoutStopSec = 10;
     };
   };
+
   # --- Jaringan ---
   networking.networkmanager.enable = true;
   services.openssh.enable = true;
@@ -87,21 +90,61 @@
 
   # --- Shell & kompatibilitas binary ---
   programs.fish.enable = true;
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      # Core C/C++ & GLib
+      stdenv.cc.cc
+      zlib
+      glib
+      expat
+      dbus
+
+      # GTK & Rendering Stack (wajib untuk Flutter Linux)
+      gtk3
+      gdk-pixbuf
+      cairo
+      pango
+      harfbuzz
+      atk
+      at-spi2-atk
+      libepoxy
+      fontconfig
+      freetype
+
+      # Graphics, Wayland & X11
+      wayland
+      wayland-protocols
+      libxkbcommon
+      libdrm
+      mesa
+      libGL
+      xorg.libX11
+      xorg.libXcomposite
+      xorg.libXdamage
+      xorg.libXext
+      xorg.libXfixes
+      xorg.libXrandr
+      xorg.libxcb
+      xorg.libXcursor
+      xorg.libXi
+      xorg.libXinerama
+    ];
+  };
   users.defaultUserShell = pkgs.fish;
 
   # Jangan diubah setelah instalasi awal.
   system.stateVersion = "26.05";
 
   # --- Printer ---
-
   services.printing = {
     enable = true;
     drivers = with pkgs; [
       gutenprint
       cups-brother-dcpt310
-      # Add vendor packages like brlaser or hplip if needed
     ];
   };
 
+  # --- Display manager ---
+  services.displayManager.noctalia-greeter.enable = true;
 }

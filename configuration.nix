@@ -4,12 +4,12 @@
 # File ini sengaja dibiarkan pendek. Semua isi dipindah ke folder ./modules
 # supaya gampang dicari tanpa scroll:
 #
-#   modules/core.nix      -> boot, network, timezone, locale, nix settings
+#   modules/core.nix      -> network, keyring, locale, Nix (boot ada di hosts/<host>/boot.nix)
 #   modules/users.nix     -> akun user
-#   modules/packages.nix  -> DAFTAR APLIKASI (tambah app di sini)
+#   modules/packages.nix  -> DAFTAR APLIKASI + layanan (tambah app di sini)
 #   modules/flutter.nix   -> Flutter + Android SDK (dipisah biar rapi)
 #   modules/myabsent.nix  -> Go, Python face-reg, PostgreSQL (project MyAbsent)
-#   modules/desktop.nix   -> umbriel, noctalia, luciole, uwsm, greeter
+#   modules/desktop.nix   -> umbriel, noctalia, luciole, uwsm, greeter (nonaktif)
 #
 # Yang berbeda antar mesin TIDAK ditulis di sini, tapi di:
 #
@@ -38,7 +38,7 @@
     ./modules/packages.nix
     ./modules/flutter.nix
     ./modules/myabsent.nix
-    ./modules/desktop.nix
+    # ./modules/desktop.nix
 
     # Module dari flake input
     inputs.lanzaboote.nixosModules.lanzaboote

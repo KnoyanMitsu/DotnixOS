@@ -7,7 +7,7 @@
 { ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [ ./hardware-configuration.nix ./boot.nix ];
 
   networking.hostName = "mac";
 
@@ -21,7 +21,6 @@
 
   # --- Opsional, biasanya aman untuk MacBook ---
   powerManagement.enable = true;
-  services.upower.enable = true;
 
   services.mbpfan = {
     enable = true;

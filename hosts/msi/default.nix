@@ -10,6 +10,7 @@
 { config, ... }:
 
 {
+
   imports = [ ./hardware-configuration.nix ];
   #Devilun. "N" for MSI UwU
   networking.hostName = "devilun";
@@ -22,7 +23,6 @@
 
   # --- Optional: if intel uncomment this ---
   services.thermald.enable = true;
-  services.power-profiles-daemon.enable = true;
   powerManagement.enable = true;
 
   # --- Optional: if you want use nouveau+nvk command this (default is comment i like nouveau) ---

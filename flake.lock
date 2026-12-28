@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "apklayer": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797990813,
+        "narHash": "sha256-0FU8Y/fcit52EkboUdHHCCBUkBE+6ClxRA3yqbsQ9gQ=",
+        "owner": "erfanoabdi",
+        "repo": "apklayer",
+        "rev": "9307dd0c479b8e858f0b32b732068e94bf5f0b32",
+        "type": "github"
+      },
+      "original": {
+        "owner": "erfanoabdi",
+        "repo": "apklayer",
+        "type": "github"
+      }
+    },
     "bat": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -295,6 +315,7 @@
     },
     "root": {
       "inputs": {
+        "apklayer": "apklayer",
         "bat": "bat",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
