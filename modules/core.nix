@@ -8,7 +8,6 @@
 {
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-<<<<<<< HEAD
   boot.lanzaboote = {
        enable = true;
        pkiBundle = "/var/lib/sbctl";
@@ -26,10 +25,6 @@
     # If a PS3 controller drops or asks for a PIN on older stacks, test:
      input.General.ClassicBondedOnly = false;
   };
- 
-
-=======
->>>>>>> 92e02fc (UPdate lupa password dan ganti url)
   # --- Polkit ---
   security.polkit.enable = true;
 
