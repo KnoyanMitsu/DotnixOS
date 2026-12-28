@@ -7,7 +7,7 @@
 # Catatan: konfigurasi ini BELUM pernah diuji dari mesin Mac. Kalau nanti ada
 # yang kurang (Wi-Fi, GPU, dsb.), tambahkan di sini — bukan di modules/core.nix.
 # ==============================================================================
-{ ... }:
+{ config, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
@@ -26,11 +26,11 @@
   powerManagement.enable = true;
 
   # --- Optional: if you want use nouveau+nvk command this (default is comment i like nouveau) ---
-  # hardware.graphics.enable = true;
-  # services.xserver.videoDrivers = [ "nvidia" ];
-  # hardware.nvidia = {
-  #   modesetting.enable = true;
-  #   open = false;          # true for up to Turing (check your codename nvidia)
-  #   package = config.boot.kernelPackages.nvidiaPackages.stable;
-  # };
+  hardware.graphics.enable = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+    modesetting.enable = true;
+    open = true;          # true for up to Turing (check your codename nvidia)
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+  };
 }

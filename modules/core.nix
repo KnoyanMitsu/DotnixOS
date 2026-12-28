@@ -20,6 +20,20 @@
        enable = true;
        pkiBundle = "/var/lib/sbctl";
   };
+  
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    #package = pkgs.bluezFull; # includes extra plugins/tools if needed on your channel
+    settings = {
+      General = {
+        Experimental = true;
+      };
+    };
+    # If a PS3 controller drops or asks for a PIN on older stacks, test:
+     input.General.ClassicBondedOnly = false;
+  };
+ 
 
   # --- Polkit ---
   security.polkit.enable = true;

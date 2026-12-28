@@ -22,7 +22,7 @@
     # --- Mediaplayer ---
     clementine   
     mpv
-
+    
     # --- Production ---
     photocraft
     #figcraft
@@ -94,6 +94,30 @@
 
     mangohud
   ];
+  services.tailscale = {
+    # Enable tailscale at startup
+    enable = true;
+
+    # If you would like to use a preauthorized key, set
+    # authKeyFile = "/run/secrets/tailscale_key";
+    # Note: maximum expire time is 90 days
+  };
+
+   programs.obs-studio = {
+    enable = true;
+    package = pkgs.obs-studio.override {
+      cudaSupport = true;
+    };
+    # Opsional: aktifkan dukungan Virtual Camera (butuh kernel module v4l2loopback)
+    enableVirtualCamera = true;
+
+    # Opsional: tambahkan plugin yang sering dipakai
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs                 # Wajib/sangat berguna untuk screen capture di Wayland (Niri/wlroots)
+      obs-pipewire-audio-capture # Untuk merekam audio per-aplikasi
+      obs-vkcapture          # Untuk merekam game Vulkan/OpenGL dengan performa tinggi
+    ];
+  };
   programs.kdeconnect.enable = true;
   programs.steam.enable = true;
   
